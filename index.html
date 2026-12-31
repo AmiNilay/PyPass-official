@@ -354,7 +354,7 @@
     <div class="trust-item"><svg><use href="#i-offline"/></svg><div><b>Local-first</b>Your vault never leaves your PC</div></div>
     <div class="trust-item"><svg><use href="#i-lock"/></svg><div><b>Encrypted</b>AES + PBKDF2-SHA256</div></div>
     <div class="trust-item"><svg><use href="#i-free"/></svg><div><b>Free forever</b>No subscription, no ads</div></div>
-    <div class="trust-item"><svg><use href="#i-code"/></svg><div><b>Open source</b>120+ automated tests</div></div>
+    <div class="trust-item"><svg><use href="#i-code"/></svg><div><b>Open source</b>200+ automated tests</div></div>
   </div>
 </div>
 
@@ -375,7 +375,7 @@
         <ul class="checks">
           <li><svg><use href="#i-check"/></svg><span>Only the first 5 characters of a password's SHA-1 hash leave your computer (k-anonymity)</span></li>
           <li><svg><use href="#i-check"/></svg><span>Breached items are flagged in your list, showing how often they were seen</span></li>
-          <li><svg><use href="#i-check"/></svg><span>Runs only when you ask, with no background network activity</span></li>
+          <li><svg><use href="#i-check"/></svg><span>Runs only when you click it, never in the background</span></li>
         </ul>
       </div>
       <div class="shot"><img src="assets/screenshots/security.png" alt="Security dashboard with security score and breached passwords" loading="lazy" width="1550" height="975"></div>
@@ -422,12 +422,12 @@
       <div class="card"><div class="ico"><svg><use href="#i-chart"/></svg></div><h3>Security score</h3><p>One number for your vault's health, with weak, reused, old and breached items and one-click fixes.</p></div>
       <div class="card"><div class="ico"><svg><use href="#i-spark"/></svg></div><h3>Password generator</h3><p>8–64 characters or memorable passphrases, from a cryptographically secure random source.</p></div>
       <div class="card"><div class="ico"><svg><use href="#i-globe"/></svg></div><h3>Website logos</h3><p>Every login shows its site's logo, even without a URL. Logos are cached on your PC.</p></div>
-      <div class="card"><div class="ico"><svg><use href="#i-timer"/></svg></div><h3>Auto-lock</h3><p>Locks after inactivity, hides the vault and wipes keys and decrypted data from memory.</p></div>
+      <div class="card"><div class="ico"><svg><use href="#i-timer"/></svg></div><h3>Auto-lock</h3><p>Locks after inactivity, hides the vault and discards its keys and decrypted data.</p></div>
       <div class="card"><div class="ico"><svg><use href="#i-clip"/></svg></div><h3>Clipboard auto-clear</h3><p>Copied passwords are cleared after 15 seconds, but only if you haven't copied anything else since.</p></div>
       <div class="card"><div class="ico"><svg><use href="#i-search"/></svg></div><h3>Instant search</h3><p>Search names, usernames, websites and encrypted notes. Sort and pin favorites.</p></div>
       <div class="card"><div class="ico"><svg><use href="#i-refresh"/></svg></div><h3>Change without loss</h3><p>Change or recover your master password at any time, without re-encrypting or losing data.</p></div>
       <div class="card"><div class="ico"><svg><use href="#i-shield"/></svg></div><h3>Brute-force lockout</h3><p>Repeated wrong guesses trigger a growing lockout that survives restarts.</p></div>
-      <div class="card"><div class="ico"><svg><use href="#i-key"/></svg></div><h3>Security questions</h3><p>A second recovery route that ignores capitals and extra spaces.</p></div>
+      <div class="card"><div class="ico"><svg><use href="#i-key"/></svg></div><h3>Security questions</h3><p>An optional second recovery route that ignores capitals and extra spaces.</p></div>
     </div>
   </div>
 </section>
@@ -437,7 +437,7 @@
     <div class="section-head">
       <span class="eyebrow">How it works</span>
       <h2>One vault key, three ways to unlock it</h2>
-      <p>All passwords and notes are encrypted with a single random vault key. That key is stored three times, each copy locked by a different route. This is why you can change or recover your master password without losing anything.</p>
+      <p>All passwords and notes are encrypted with a single random vault key. That key is stored up to three times, each copy locked by a different route. This is why you can change or recover your master password without losing anything.</p>
     </div>
     <div class="arch">
       <div class="arch-col">
@@ -455,7 +455,7 @@
     </div>
     <div class="arch-notes">
       <div class="card"><h3>Stays on your device</h3><p>The vault is a local file in your user profile. There's no server, account or sync service to breach.</p></div>
-      <div class="card"><h3>Minimal network use</h3><p>Only two features go online: website logos (domain only) and the breach check (a 5-character hash prefix, on demand). Logos can be switched off.</p></div>
+      <div class="card"><h3>Minimal network use</h3><p>Only two features go online: website logos (domain only) and the breach check (a 5-character hash prefix, on demand). Logos are fetched automatically, then cached on your PC.</p></div>
       <div class="card"><h3>Honest about limits</h3><p>Service names, usernames and URLs are stored unencrypted so they can be searched. Passwords and notes are always encrypted.</p></div>
     </div>
   </div>
@@ -503,7 +503,7 @@
       </div>
     </div>
     <div class="steps">
-      <div class="step"><i>1</i><span>Download <b>PyPass-Manager-Setup.exe</b> from the latest release.</span></div>
+      <div class="step"><i>1</i><span>Download the <b>PyPass-Manager-Setup</b> installer (.exe) from the latest release.</span></div>
       <div class="step"><i>2</i><span>Run it and click <b>Next → Install</b>.</span></div>
       <div class="step"><i>3</i><span>Open PyPass Manager and create your master password.</span></div>
     </div>
@@ -519,11 +519,11 @@
     </div>
     <div class="faq">
       <details><summary>Is PyPass Manager really free?<svg><use href="#i-plus"/></svg></summary><p>Yes. There's no subscription, no premium tier and no ads. It's an open-source project, and every feature on this page is included.</p></details>
-      <details><summary>Where are my passwords stored?<svg><use href="#i-plus"/></svg></summary><p>In an encrypted file in your Windows user profile (<span class="mono">%USERPROFILE%\.pypass_manager</span>). Nothing is uploaded anywhere. Uninstalling the app keeps your vault, so reinstalling or upgrading never loses data.</p></details>
-      <details><summary>What happens if I forget my master password?<svg><use href="#i-plus"/></svg></summary><p>You have two recovery routes: your security questions, or Emergency Access, where any K of your N trustees combine their shares. Both let you set a new master password and keep all your saved passwords.</p></details>
+      <details><summary>Where are my passwords stored?<svg><use href="#i-plus"/></svg></summary><p>In a local file in your Windows user profile (<span class="mono">%USERPROFILE%\.pypass_manager</span>). Passwords and notes are encrypted; service names, usernames and URLs are not. Your vault is never uploaded. Uninstalling the app keeps your vault, so reinstalling or upgrading never loses data.</p></details>
+      <details><summary>What happens if I forget my master password?<svg><use href="#i-plus"/></svg></summary><p>If you set up recovery beforehand, you can use your security questions, or Emergency Access, where any K of your N trustees combine their shares. Both let you set a new master password and keep all your saved passwords. If you set up neither, the vault cannot be recovered.</p></details>
       <details><summary>Does the breach check send my passwords online?<svg><use href="#i-plus"/></svg></summary><p>No. Only the first 5 characters of each password's SHA-1 hash are sent to Have I Been Pwned, which returns hundreds of matching hashes. The comparison happens on your computer, so neither the service nor anyone watching the network learns your password.</p></details>
-      <details><summary>Can I use it without internet?<svg><use href="#i-plus"/></svg></summary><p>Yes. Everything works offline. The internet is only used for website logos and for the breach check when you click it, and logos can be turned off.</p></details>
-      <details><summary>Is it available for Mac or Linux?<svg><use href="#i-plus"/></svg></summary><p>The installer is for Windows only. Because the app is written in Python, it can be run from source on other systems; see the instructions on GitHub.</p></details>
+      <details><summary>Can I use it without internet?<svg><use href="#i-plus"/></svg></summary><p>Yes. Your vault works offline. The internet is only used to fetch website logos, which happens automatically, and for the breach check when you click it.</p></details>
+      <details><summary>Is it available for Mac or Linux?<svg><use href="#i-plus"/></svg></summary><p>The installer is for Windows only. The app is written in Python, but it has not been tested on Mac or Linux, so they are not supported.</p></details>
     </div>
   </div>
 </section>
