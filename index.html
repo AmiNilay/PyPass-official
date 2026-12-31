@@ -13,249 +13,262 @@
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0E1014; --bg-alt: #0B0D10; --surface: #161920; --surface-2: #1E222B;
-    --border: #262B35; --border-strong: #343A47;
-    --text: #E8EAED; --text-2: #A1A8B5; --muted: #6B7280;
-    --accent: #3B82F6; --accent-hover: #2F6FDB; --accent-soft: rgba(59,130,246,.12);
-    --amber: #F5A524; --red: #EF4444; --green: #22C55E;
-    --shadow: 0 24px 60px rgba(0,0,0,.45);
-    --radius: 14px;
+    --bg: #F3F5F9; --panel: #FFFFFF; --sunk: #E8ECF3;
+    --line: #D5DBE6; --line-strong: #B4BDCC;
+    --text: #131E30; --text-2: #48556A; --muted: #5F6B7F;
+    --accent: #1F5FE0; --blue: #1F5FE0; --blue-deep: #174CB8;
+    --red: #C42B2B; --amber: #8F5A00; --green: #15803D;
+    --band: #131E30; --band-panel: #1C2A41; --band-line: #34445F; --band-text: #F1F5FB; --band-text-2: #AEBBD0;
+    --font: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", Consolas, monospace;
+    color-scheme: light;
   }
-  :root[data-theme="light"] {
-    --bg: #FFFFFF; --bg-alt: #F6F7F9; --surface: #FFFFFF; --surface-2: #F1F3F6;
-    --border: #E3E6EB; --border-strong: #D2D6DD;
-    --text: #0F1319; --text-2: #4A5261; --muted: #6B7280;
-    --accent: #2563EB; --accent-hover: #1D4ED8; --accent-soft: rgba(37,99,235,.08);
-    --shadow: 0 24px 60px rgba(15,19,25,.12);
-  }
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) {
-      --bg: #FFFFFF; --bg-alt: #F6F7F9; --surface: #FFFFFF; --surface-2: #F1F3F6;
-      --border: #E3E6EB; --border-strong: #D2D6DD;
-      --text: #0F1319; --text-2: #4A5261; --muted: #6B7280;
-      --accent: #2563EB; --accent-hover: #1D4ED8; --accent-soft: rgba(37,99,235,.08);
-      --shadow: 0 24px 60px rgba(15,19,25,.12);
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0E1014; --panel: #171A21; --sunk: #1E222B;
+      --line: #282D38; --line-strong: #434B5B;
+      --text: #E8EAED; --text-2: #A9B1BF; --muted: #8A93A3;
+      --accent: #78A6FF; --blue: #2563EB; --blue-deep: #1D4FC4;
+      --red: #F87171; --amber: #F5B041; --green: #4ADE80;
+      --band: #151D2B; --band-panel: #1D283A;
+      color-scheme: dark;
     }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0E1014; --panel: #171A21; --sunk: #1E222B;
+    --line: #282D38; --line-strong: #434B5B;
+    --text: #E8EAED; --text-2: #A9B1BF; --muted: #8A93A3;
+    --accent: #78A6FF; --blue: #2563EB; --blue-deep: #1D4FC4;
+    --red: #F87171; --amber: #F5B041; --green: #4ADE80;
+    --band: #151D2B; --band-panel: #1D283A;
+    color-scheme: dark;
   }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 16px/1.6 "Inter", "Segoe UI", system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased; overflow-x: hidden;
-  }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 var(--font);
+         -webkit-font-smoothing: antialiased; }
   img { max-width: 100%; height: auto; display: block; }
   a { color: inherit; text-decoration: none; }
   svg { flex-shrink: 0; }
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
-  section { padding: 104px 0; }
-  .alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1248px; margin: 0 auto; padding: 0 32px; }
+  section { padding: 120px 0; }
 
-  /* ── Type ── */
-  .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .08em;
-             text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
-  h1, h2, h3 { margin: 0; letter-spacing: -.02em; line-height: 1.15; }
-  h1 { font-size: clamp(38px, 6vw, 64px); font-weight: 800; }
-  h2 { font-size: clamp(30px, 4vw, 42px); font-weight: 750; }
-  h3 { font-size: 18px; font-weight: 650; }
-  .lead { font-size: clamp(17px, 2vw, 19px); color: var(--text-2); max-width: 640px; }
-  .section-head { max-width: 680px; margin-bottom: 56px; }
-  .section-head p { color: var(--text-2); font-size: 17px; margin: 14px 0 0; }
-  .section-head.center { text-align: center; margin-left: auto; margin-right: auto; }
-  .gradient { background: linear-gradient(90deg, var(--accent), #8B5CF6); -webkit-background-clip: text;
-              background-clip: text; color: transparent; }
+  /* Type */
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { text-wrap: balance; }
+  h1 { font-size: clamp(42px, 5.6vw, 80px); font-weight: 700; line-height: 1; letter-spacing: -.045em; }
+  h2 { font-size: clamp(31px, 4vw, 52px); font-weight: 650; line-height: 1.06; letter-spacing: -.035em; }
+  h3 { font-size: 19px; font-weight: 650; line-height: 1.3; letter-spacing: -.01em; }
+  .eyebrow { display: block; font-size: 15px; font-weight: 600; color: var(--accent); margin-bottom: 14px; }
+  .section-head { max-width: 780px; margin-bottom: 56px; }
+  .section-head p { color: var(--text-2); font-size: 19px; max-width: 62ch; margin-top: 20px; }
 
-  /* ── Buttons ── */
-  .btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px;
-         border-radius: 10px; font-weight: 600; font-size: 15px; border: 1px solid transparent;
-         transition: background .15s, border-color .15s, transform .15s; cursor: pointer; }
-  .btn:hover { transform: translateY(-1px); }
-  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 24px rgba(59,130,246,.3); }
-  .btn-primary:hover { background: var(--accent-hover); }
-  .btn-secondary { background: var(--surface); border-color: var(--border-strong); color: var(--text); }
-  .btn-secondary:hover { background: var(--surface-2); }
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px;
+         border-radius: 12px; border: 1.5px solid transparent; font-weight: 600; font-size: 16px;
+         transition: background .15s, border-color .15s, color .15s; }
   .btn svg { width: 18px; height: 18px; }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-primary:hover { background: var(--blue-deep); }
+  .btn-secondary { border-color: var(--line-strong); }
+  .btn-secondary:hover { border-color: var(--text); }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
 
-  /* ── Nav ── */
-  nav { position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(160%) blur(14px);
-        background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--border); }
-  nav .wrap { display: flex; align-items: center; height: 64px; gap: 32px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
-  .brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--accent);
-                display: grid; place-items: center; color: #fff; }
-  .brand-mark svg { width: 16px; height: 16px; }
-  .brand span { color: var(--muted); font-weight: 500; }
-  .nav-links { display: flex; gap: 26px; margin-left: 8px; }
-  .nav-links a { color: var(--text-2); font-size: 15px; font-weight: 500; }
-  .nav-links a:hover { color: var(--text); }
-  .nav-end { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-  .icon-btn { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
-              border: 1px solid var(--border); background: transparent; color: var(--text-2); cursor: pointer; }
-  .icon-btn:hover { background: var(--surface-2); color: var(--text); }
-  .icon-btn svg { width: 18px; height: 18px; }
-  nav .btn { height: 40px; padding: 0 16px; font-size: 14px; }
+  /* Nav */
+  nav { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; height: 72px; gap: 40px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -.02em; white-space: nowrap; }
+  .brand > span:last-child { color: var(--muted); font-weight: 500; margin-left: -10px; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 9px; background: var(--blue); color: #fff; display: grid; place-items: center; }
+  .brand-mark svg { width: 17px; height: 17px; }
+  .nav-links { display: flex; gap: 30px; }
+  .nav-links a { color: var(--text-2); font-size: 16px; font-weight: 500; }
+  .nav-links a:hover { color: var(--text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; text-decoration-color: var(--accent); }
+  .nav-end { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+  .icon-btn { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; border: 0; background: none; color: var(--text-2); cursor: pointer; }
+  .icon-btn:hover { background: var(--sunk); color: var(--text); }
+  .icon-btn svg { width: 20px; height: 20px; }
+  nav .btn { min-height: 44px; padding: 0 18px; font-size: 15px; margin-left: 8px; }
 
-  /* ── Hero ── */
-  .hero { padding: 88px 0 0; position: relative; overflow: hidden; }
-  .hero::before { content: ""; position: absolute; inset: -200px 0 auto; height: 700px; pointer-events: none;
-                  background: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(59,130,246,.18), transparent 70%); }
-  .hero .wrap { position: relative; text-align: center; }
-  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px;
-          border: 1px solid var(--border); background: var(--surface); font-size: 14px; color: var(--text-2);
-          margin-bottom: 28px; max-width: 100%; }
-  .pill b { background: var(--accent-soft); color: var(--accent); padding: 2px 10px; border-radius: 999px;
-            font-size: 12px; font-weight: 600; }
-  .hero h1 { max-width: 860px; margin: 0 auto 22px; }
-  .hero .lead { margin: 0 auto 36px; }
-  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .hero-note { margin-top: 18px; font-size: 14px; color: var(--muted); }
-  .hero-shot { margin: 64px auto 0; max-width: 1080px; border-radius: 16px 16px 0 0; overflow: hidden;
-               border: 1px solid var(--border-strong); border-bottom: 0; box-shadow: var(--shadow);
-               background: var(--surface); }
-  .window-bar { height: 36px; display: flex; align-items: center; gap: 7px; padding: 0 14px;
-                border-bottom: 1px solid var(--border); background: var(--bg-alt); }
-  .window-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--border-strong); }
+  /* Hero: headline left, pitch right, app on a blue stage */
+  .hero { padding: 72px 0 0; }
+  .hero-top { display: grid; grid-template-columns: 1.35fr 1fr; gap: 64px; align-items: end; }
+  .pill { font-size: 16px; color: var(--text-2); margin-bottom: 26px; }
+  .pill b { color: var(--accent); font-weight: 650; margin-right: 6px; }
+  .gradient { display: block; color: var(--accent); }
+  .lead { font-size: 19px; color: var(--text-2); margin-bottom: 28px; }
+  .hero-note { margin-top: 18px; font-size: 15px; color: var(--muted); }
+  .stage { margin-top: 64px; background: var(--blue); border-radius: 28px; padding: 64px 72px 0; overflow: hidden; }
+  .hero-shot { border-radius: 14px 14px 0 0; overflow: hidden; background: #0E1014; box-shadow: 0 -4px 60px rgba(6,20,60,.45); }
+  .window-bar { height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: #1E222B; }
+  .window-bar i { width: 10px; height: 10px; border-radius: 50%; background: #4A5262; }
 
-  /* ── Trust strip ── */
-  .trust { padding: 36px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-           background: var(--bg-alt); }
-  .trust .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-  .trust-item { display: flex; align-items: center; gap: 12px; color: var(--text-2); font-size: 15px; }
-  .trust-item svg { width: 22px; height: 22px; color: var(--accent); }
-  .trust-item b { color: var(--text); display: block; font-weight: 600; }
+  /* Trust */
+  .trust { padding: 44px 0 0; }
+  .trust .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .trust-item { display: flex; gap: 14px; font-size: 16px; line-height: 1.45; color: var(--text-2); padding: 4px 20px 4px 24px; border-left: 1px solid var(--line); }
+  .trust-item:first-child { border-left: 0; padding-left: 0; }
+  .trust-item svg { width: 22px; height: 22px; color: var(--accent); margin-top: 1px; }
+  .trust-item b { display: block; color: var(--text); font-weight: 650; }
 
-  /* ── Spotlight features ── */
-  .spotlight { display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: center; }
-  .spotlight + .spotlight { margin-top: 112px; }
-  .spotlight.reverse .spot-text { order: 2; }
-  .spot-text h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 16px; }
-  .spot-text p { color: var(--text-2); margin: 0 0 22px; font-size: 17px; }
-  .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600;
-         padding: 6px 12px; border-radius: 8px; margin-bottom: 18px; }
-  .tag svg { width: 16px; height: 16px; }
-  .tag.red { background: rgba(239,68,68,.12); color: var(--red); }
-  .tag.amber { background: rgba(245,165,36,.12); color: var(--amber); }
-  .tag.blue { background: var(--accent-soft); color: var(--accent); }
-  .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-  .checks li { display: flex; gap: 10px; color: var(--text-2); font-size: 15px; }
+  /* Three headline features: one wide panel, two tall */
+  .feature-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .spotlight { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 48px; display: flex; flex-direction: column; gap: 44px; overflow: hidden; }
+  .spotlight:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.45fr; align-items: center; gap: 56px; padding-right: 0; }
+  .spotlight:first-child .shot { border-radius: 14px 0 0 14px; }
+  .spot-text h2 { font-size: clamp(27px, 2.8vw, 38px); margin-bottom: 16px; }
+  .spot-text p { color: var(--text-2); margin-bottom: 24px; }
+  .tag { display: inline-flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 650; margin-bottom: 18px; }
+  .tag svg { width: 20px; height: 20px; }
+  .tag.red { color: var(--red); } .tag.amber { color: var(--amber); } .tag.blue { color: var(--accent); }
+  .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .checks li { display: flex; gap: 12px; color: var(--text-2); font-size: 16px; line-height: 1.5; }
   .checks svg { width: 18px; height: 18px; color: var(--green); margin-top: 3px; }
-  .checks code, .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 13.5px;
-         background: var(--surface-2); border: 1px solid var(--border); padding: 1px 6px; border-radius: 5px; color: var(--text);
-         overflow-wrap: anywhere; }
-  .shot { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border-strong);
-          box-shadow: var(--shadow); background: var(--surface); }
-  .shot.narrow { max-width: 440px; margin: 0 auto; }
+  .checks code, .mono { font-family: var(--mono); font-size: .86em; background: var(--sunk); padding: 2px 6px; border-radius: 5px; color: var(--text); overflow-wrap: anywhere; }
+  .shot { border-radius: 14px; overflow: hidden; background: #171A21; border: 1px solid var(--line); }
+  .shot.narrow { width: 100%; max-width: 400px; margin: auto auto 0; }
 
-  /* ── Feature grid ── */
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-          padding: 26px; transition: border-color .15s, transform .15s; }
-  .card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
-  .card .ico { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center;
-               background: var(--accent-soft); color: var(--accent); margin-bottom: 18px; }
-  .card .ico svg { width: 20px; height: 20px; }
-  .card h3 { margin-bottom: 8px; }
-  .card p { margin: 0; color: var(--text-2); font-size: 15px; }
+  /* Essentials: ruled index, not cards */
+  .essentials { padding-top: 0; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 48px; }
+  .grid .card { display: grid; grid-template-columns: 24px 1fr; column-gap: 16px; align-content: start; padding: 28px 0 32px; border-top: 1px solid var(--line-strong); }
+  .grid .ico { color: var(--accent); grid-row: span 2; padding-top: 1px; }
+  .grid .ico svg { width: 22px; height: 22px; display: block; }
+  .grid .card p { color: var(--text-2); font-size: 16px; margin-top: 6px; }
 
-  /* ── Architecture ── */
-  .arch { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 16px; }
-  .arch-col { display: grid; gap: 12px; }
-  .node { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
-  .node b { display: block; font-size: 15px; }
-  .node small { color: var(--muted); font-size: 13px; }
-  .node.key { border-color: var(--accent); background: var(--accent-soft); text-align: center; padding: 26px 18px; }
-  .node.key b { font-size: 18px; color: var(--accent); }
-  .arrow { color: var(--muted); display: grid; place-items: center; }
-  .arrow svg { width: 28px; height: 28px; }
-  .arch-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
-  .arch-notes .card { padding: 22px; }
-  .arch-notes .card h3 { font-size: 16px; }
+  /* How it works: dark band */
+  #security { background: var(--band); color: var(--band-text); }
+  #security .eyebrow { color: #8DB4FF; }
+  #security .section-head p, #security .arch-notes p { color: var(--band-text-2); }
+  .arch { display: grid; grid-template-columns: 1.15fr 110px 1fr 110px 1.15fr; align-items: stretch; }
+  .arch-col { display: grid; grid-auto-rows: 1fr; gap: 16px; }
+  .node { background: var(--band-panel); border: 1px solid var(--band-line); border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; }
+  .node b { font-size: 18px; font-weight: 650; line-height: 1.3; }
+  .node small { color: var(--band-text-2); font-size: 15px; margin-top: 4px; }
+  .node.key { background: #2563EB; border-color: #2563EB; text-align: center; align-self: center; padding: 52px 24px; border-radius: 20px; }
+  .node.key b { font-size: 30px; letter-spacing: -.03em; }
+  .node.key small { color: #E4EDFF; }
+  .arrow svg { width: 100%; height: 100%; display: block; }
+  .arrow path { fill: none; stroke: #6C9BFA; stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .arrow .stacked { display: none; }
+  .arch-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 64px; }
+  .arch-notes p { font-size: 16px; margin-top: 8px; }
 
-  /* ── Gallery ── */
-  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
-  .gallery figure { margin: 0; }
-  .gallery figcaption { color: var(--muted); font-size: 14px; margin-top: 12px; text-align: center; }
+  /* Screenshots: widths follow each image's ratio so heights match */
+  .gallery { display: flex; gap: 28px; }
+  .gallery figure { margin: 0; min-width: 0; flex: 786 1 0; }
+  .gallery figure:nth-child(2) { flex-grow: 649; }
+  .gallery figure:nth-child(3) { flex-grow: 797; }
+  .gallery figcaption { color: var(--text-2); font-size: 16px; margin-top: 16px; }
 
-  /* ── Download ── */
-  .download { text-align: center; }
-  .dl-card { max-width: 760px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border-strong);
-             border-radius: 20px; padding: 48px 40px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
-  .dl-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px;
-                     background: linear-gradient(90deg, var(--accent), #8B5CF6); }
-  .dl-card .app-icon { width: 72px; height: 72px; margin: 0 auto 20px; border-radius: 18px; }
-  .dl-card h2 { margin-bottom: 10px; }
-  .dl-card > p { color: var(--text-2); margin: 0 0 30px; }
-  .dl-meta { display: flex; justify-content: center; gap: 26px; flex-wrap: wrap; margin-top: 28px;
-             color: var(--muted); font-size: 14px; }
-  .dl-meta span { display: inline-flex; align-items: center; gap: 7px; }
+  /* Download */
+  .download { padding-top: 0; }
+  .download .wrap { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; }
+  .dl-card { background: var(--blue); color: #fff; border-radius: 28px; padding: 60px 56px; }
+  .dl-card .brand-mark { width: 60px; height: 60px; border-radius: 16px; background: #fff; color: #1F5FE0; margin-bottom: 32px; }
+  .dl-card .brand-mark svg { width: 30px; height: 30px; }
+  .dl-card > p { font-size: 19px; color: #E4EDFF; margin: 18px 0 32px; max-width: 46ch; }
+  .dl-card .btn-primary { background: #fff; color: #123A8C; }
+  .dl-card .btn-primary:hover { background: #DFE9FF; }
+  .dl-card .btn-secondary { border-color: rgba(255,255,255,.6); }
+  .dl-card .btn-secondary:hover { border-color: #fff; background: rgba(255,255,255,.12); }
+  .dl-card :focus-visible { outline-color: #fff; }
+  .dl-meta { display: flex; gap: 10px 26px; flex-wrap: wrap; margin-top: 32px; font-size: 15px; color: #E4EDFF; }
+  .dl-meta span { display: inline-flex; align-items: center; gap: 8px; }
   .dl-meta svg { width: 16px; height: 16px; }
-  .note { margin: 32px auto 0; max-width: 760px; text-align: left; display: flex; gap: 14px;
-          background: rgba(245,165,36,.08); border: 1px solid rgba(245,165,36,.25); border-radius: 12px;
-          padding: 16px 18px; font-size: 14.5px; color: var(--text-2); }
-  .note svg { width: 20px; height: 20px; color: var(--amber); margin-top: 2px; }
+  .steps { background: var(--panel); border: 1px solid var(--line); border-radius: 28px; padding: 20px 36px; display: grid; }
+  .step { display: flex; gap: 20px; align-items: center; color: var(--text-2); padding: 20px 0; }
+  .step + .step { border-top: 1px solid var(--line); }
+  .step i { font-style: normal; font-size: 38px; font-weight: 650; line-height: 1; flex: 0 0 28px; color: var(--accent); }
+  .step b { color: var(--text); font-weight: 650; overflow-wrap: anywhere; }
+  .note { grid-column: 1 / -1; display: flex; gap: 14px; font-size: 16px; color: var(--text-2); padding: 8px 4px 0; }
+  .note svg { width: 21px; height: 21px; color: var(--amber); margin-top: 3px; }
+  .note span { max-width: 95ch; }
   .note b { color: var(--text); }
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 760px; margin: 28px auto 0; text-align: left; }
-  .step { display: flex; gap: 12px; font-size: 14.5px; color: var(--text-2); }
-  .step i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; background: var(--surface-2);
-            border: 1px solid var(--border); display: grid; place-items: center; font-size: 13px; font-weight: 600; color: var(--text); flex-shrink: 0; }
-  .step b { color: var(--text); font-weight: 600; }
 
-  /* ── FAQ ── */
-  .faq { max-width: 800px; margin: 0 auto; }
-  details { border-bottom: 1px solid var(--border); padding: 4px 0; }
-  summary { list-style: none; cursor: pointer; padding: 20px 0; font-weight: 600; font-size: 17px;
-            display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  /* FAQ */
+  #faq { border-top: 1px solid var(--line); }
+  #faq .wrap { display: grid; grid-template-columns: 1fr 1.7fr; gap: 64px; align-items: start; }
+  #faq .section-head { margin: 0; position: sticky; top: 120px; }
+  details { border-bottom: 1px solid var(--line-strong); }
+  details:first-child { border-top: 1px solid var(--line-strong); }
+  summary { list-style: none; cursor: pointer; padding: 24px 0; font-weight: 600; font-size: 20px; line-height: 1.35; letter-spacing: -.01em; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
   summary::-webkit-details-marker { display: none; }
-  summary svg { width: 20px; height: 20px; color: var(--muted); transition: transform .2s; }
+  summary:hover { color: var(--accent); }
+  summary svg { width: 22px; height: 22px; color: var(--accent); transition: transform .2s; }
   details[open] summary svg { transform: rotate(45deg); }
-  details p { margin: 0 0 22px; color: var(--text-2); }
+  details p { color: var(--text-2); padding: 0 44px 26px 0; max-width: 68ch; }
 
-  /* ── Footer ── */
-  footer { border-top: 1px solid var(--border); padding: 48px 0; color: var(--muted); font-size: 14px; }
+  /* Footer */
+  footer { border-top: 1px solid var(--line); padding: 44px 0; color: var(--muted); font-size: 16px; }
   footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
   footer .brand { color: var(--text); }
-  footer .links { display: flex; gap: 22px; flex-wrap: wrap; }
-  footer a:hover { color: var(--text); }
+  footer .links { display: flex; gap: 12px 28px; flex-wrap: wrap; }
+  footer .links a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 5px; }
 
-  .to-top { position: fixed; right: 24px; bottom: 24px; width: 44px; height: 44px; border-radius: 12px;
-            background: var(--surface); border: 1px solid var(--border-strong); color: var(--text);
-            display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .2s;
-            box-shadow: var(--shadow); cursor: pointer; }
-  .to-top.show { opacity: 1; pointer-events: auto; }
-  .to-top svg { width: 18px; height: 18px; }
+  .to-top { position: fixed; right: 24px; bottom: 24px; width: 48px; height: 48px; border-radius: 12px; background: var(--text); border: 0; color: var(--bg);
+            display: grid; place-items: center; visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; cursor: pointer; }
+  .to-top.show { visibility: visible; opacity: 1; }
+  .to-top svg { width: 20px; height: 20px; }
 
-  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
-  .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .reveal { opacity: 1; transform: none; transition: none; }
-    .btn:hover, .card:hover { transform: none; }
+    * { transition: none !important; }
   }
 
-  /* ── Responsive ── */
-  @media (max-width: 960px) {
-    .nav-links { display: none; }
-    .spotlight, .spotlight.reverse { grid-template-columns: 1fr; gap: 36px; }
-    .spotlight.reverse .spot-text { order: 0; }
-    .grid, .gallery, .arch-notes { grid-template-columns: 1fr 1fr; }
-    .trust .wrap { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 1000px) {
+    section { padding: 88px 0; }
+    .essentials, .download { padding-top: 0; }
+    .hero-top, .download .wrap, #faq .wrap { grid-template-columns: 1fr; gap: 32px; }
+    #faq .section-head { position: static; }
+    .stage { padding: 40px 40px 0; }
+    .trust .wrap { grid-template-columns: 1fr 1fr; gap: 28px 0; }
+    .trust-item:nth-child(3) { border-left: 0; padding-left: 0; }
+    .spotlight { padding: 32px; }
+    .spotlight:first-child { grid-template-columns: 1fr; gap: 36px; padding: 32px 0 0 32px; }
+    .spotlight:first-child .spot-text { padding-right: 32px; }
+    .spotlight:first-child .shot { border-radius: 14px 0 0 0; }
+    .grid { grid-template-columns: 1fr 1fr; }
     .arch { grid-template-columns: 1fr; }
-    .arrow { transform: rotate(90deg); }
+    .arrow { height: 48px; }
+    .arrow svg { width: 48px; height: 100px; margin: -26px auto; transform: rotate(90deg); }
+    .arrow path:not(.main) { display: none; }
+    .arrow .stacked { display: inline; }
+    .node.key { align-self: stretch; padding: 36px 24px; }
+    .arch-notes { grid-template-columns: 1fr; gap: 28px; }
+  }
+  @media (max-width: 800px) {
+    .nav-links { display: none; }
+    .feature-panels { grid-template-columns: 1fr; }
   }
   @media (max-width: 620px) {
     section { padding: 72px 0; }
-    .wrap { padding: 0 16px; }
-    .grid, .gallery, .arch-notes, .trust .wrap, .steps { grid-template-columns: 1fr; }
-    .dl-card { padding: 36px 20px; }
-    nav .wrap { gap: 12px; }
+    .essentials, .download { padding-top: 0; }
+    .wrap { padding: 0 20px; }
+    nav .wrap { gap: 8px; height: 64px; }
+    nav .btn { padding: 0 13px; margin-left: 4px; }
     nav .btn span { display: none; }
-    nav .btn { padding: 0 12px; }
-    .hero { padding-top: 56px; }
-    .hero-shot { margin-top: 44px; }
+    .hero { padding-top: 44px; }
+    .hero .btn, .dl-card .btn { width: 100%; }
+    .stage { margin: 44px -20px 0; border-radius: 0; padding: 28px 0 0 20px; }
+    .hero-shot { border-radius: 12px 0 0 0; }
+    .hero-shot img { width: 165%; max-width: none; }
+    .section-head { margin-bottom: 40px; }
+    .grid { grid-template-columns: 1fr; }
+    .trust-item { padding: 0 12px 0 16px; font-size: 15px; flex-direction: column; gap: 8px; }
+    .spotlight { padding: 28px 24px; }
+    .spotlight:first-child { padding: 28px 0 0 24px; }
+    .spotlight:first-child .spot-text { padding-right: 24px; }
+    .gallery { flex-direction: column; gap: 40px; }
+    .dl-card { padding: 36px 24px; border-radius: 22px; }
+    .steps { padding: 8px 24px; border-radius: 22px; }
+    summary { font-size: 18px; }
+    details p { padding-right: 0; }
   }
 </style>
 </head>
@@ -313,17 +326,25 @@
 
 <header class="hero">
   <div class="wrap">
+    <div class="hero-top">
+    <div>
     <div class="pill"><b>v2.0</b> Breach check, phishing guard &amp; emergency access</div>
     <h1>Your passwords. <span class="gradient">Your computer.</span> Nobody else.</h1>
+    </div>
+    <div>
     <p class="lead">PyPass Manager is a free, offline password manager for Windows. It encrypts your vault on your own device, warns you about leaked passwords and fake websites, and lets people you trust help you recover access in an emergency.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#download"><svg><use href="#i-windows"/></svg>Download for Windows</a>
       <a class="btn btn-secondary" href="https://github.com/AmiNilay/PyPass-Manager"><svg><use href="#i-github"/></svg>View source</a>
     </div>
     <p class="hero-note">Free &amp; open source · No account · No cloud · Windows 10 &amp; 11</p>
-    <div class="hero-shot reveal">
+    </div>
+    </div>
+    <div class="stage">
+    <div class="hero-shot">
       <div class="window-bar"><i></i><i></i><i></i></div>
       <img src="assets/screenshots/dashboard.png" alt="PyPass Manager dashboard with saved logins and website logos" width="1550" height="975">
+    </div>
     </div>
   </div>
 </header>
@@ -345,7 +366,8 @@
       <p>On top of a solid encrypted vault, PyPass Manager actively protects you from the three ways people really lose accounts: leaks, phishing and lockouts.</p>
     </div>
 
-    <div class="spotlight reveal">
+    <div class="feature-panels">
+    <div class="spotlight">
       <div class="spot-text">
         <span class="tag red"><svg><use href="#i-alert"/></svg>Breach check</span>
         <h2>Know when a password has leaked</h2>
@@ -359,7 +381,7 @@
       <div class="shot"><img src="assets/screenshots/security.png" alt="Security dashboard with security score and breached passwords" loading="lazy" width="1550" height="975"></div>
     </div>
 
-    <div class="spotlight reverse reveal">
+    <div class="spotlight reverse">
       <div class="spot-text">
         <span class="tag amber"><svg><use href="#i-fish"/></svg>Phishing guard</span>
         <h2>Spot fake websites before you trust them</h2>
@@ -373,7 +395,7 @@
       <div class="shot narrow"><img src="assets/screenshots/phishing-warning.png" alt="Edit item dialog warning that paypa1.com looks like paypal.com" loading="lazy" width="650" height="875"></div>
     </div>
 
-    <div class="spotlight reveal">
+    <div class="spotlight">
       <div class="spot-text">
         <span class="tag blue"><svg><use href="#i-life"/></svg>Emergency access</span>
         <h2>Recovery that doesn't depend on a company</h2>
@@ -386,25 +408,26 @@
       </div>
       <div class="shot narrow"><img src="assets/screenshots/emergency-share.png" alt="Emergency access share with QR code" loading="lazy" width="627" height="787"></div>
     </div>
+    </div>
   </div>
 </section>
 
-<section class="alt">
+<section class="essentials">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Everything included</span>
       <h2>All the essentials, done properly</h2>
     </div>
     <div class="grid">
-      <div class="card reveal"><div class="ico"><svg><use href="#i-chart"/></svg></div><h3>Security score</h3><p>One number for your vault's health, with weak, reused, old and breached items and one-click fixes.</p></div>
-      <div class="card reveal"><div class="ico"><svg><use href="#i-spark"/></svg></div><h3>Password generator</h3><p>8–64 characters or memorable passphrases, from a cryptographically secure random source.</p></div>
-      <div class="card reveal"><div class="ico"><svg><use href="#i-globe"/></svg></div><h3>Website logos</h3><p>Every login shows its site's logo, even without a URL. Logos are cached on your PC.</p></div>
-      <div class="card reveal"><div class="ico"><svg><use href="#i-timer"/></svg></div><h3>Auto-lock</h3><p>Locks after inactivity, hides the vault and wipes keys and decrypted data from memory.</p></div>
-      <div class="card reveal"><div class="ico"><svg><use href="#i-clip"/></svg></div><h3>Clipboard auto-clear</h3><p>Copied passwords are cleared after 15 seconds, but only if you haven't copied anything else since.</p></div>
-      <div class="card reveal"><div class="ico"><svg><use href="#i-search"/></svg></div><h3>Instant search</h3><p>Search names, usernames, websites and encrypted notes. Sort and pin favorites.</p></div>
-      <div class="card reveal"><div class="ico"><svg><use href="#i-refresh"/></svg></div><h3>Change without loss</h3><p>Change or recover your master password at any time, without re-encrypting or losing data.</p></div>
-      <div class="card reveal"><div class="ico"><svg><use href="#i-shield"/></svg></div><h3>Brute-force lockout</h3><p>Repeated wrong guesses trigger a growing lockout that survives restarts.</p></div>
-      <div class="card reveal"><div class="ico"><svg><use href="#i-key"/></svg></div><h3>Security questions</h3><p>A second recovery route that ignores capitals and extra spaces.</p></div>
+      <div class="card"><div class="ico"><svg><use href="#i-chart"/></svg></div><h3>Security score</h3><p>One number for your vault's health, with weak, reused, old and breached items and one-click fixes.</p></div>
+      <div class="card"><div class="ico"><svg><use href="#i-spark"/></svg></div><h3>Password generator</h3><p>8–64 characters or memorable passphrases, from a cryptographically secure random source.</p></div>
+      <div class="card"><div class="ico"><svg><use href="#i-globe"/></svg></div><h3>Website logos</h3><p>Every login shows its site's logo, even without a URL. Logos are cached on your PC.</p></div>
+      <div class="card"><div class="ico"><svg><use href="#i-timer"/></svg></div><h3>Auto-lock</h3><p>Locks after inactivity, hides the vault and wipes keys and decrypted data from memory.</p></div>
+      <div class="card"><div class="ico"><svg><use href="#i-clip"/></svg></div><h3>Clipboard auto-clear</h3><p>Copied passwords are cleared after 15 seconds, but only if you haven't copied anything else since.</p></div>
+      <div class="card"><div class="ico"><svg><use href="#i-search"/></svg></div><h3>Instant search</h3><p>Search names, usernames, websites and encrypted notes. Sort and pin favorites.</p></div>
+      <div class="card"><div class="ico"><svg><use href="#i-refresh"/></svg></div><h3>Change without loss</h3><p>Change or recover your master password at any time, without re-encrypting or losing data.</p></div>
+      <div class="card"><div class="ico"><svg><use href="#i-shield"/></svg></div><h3>Brute-force lockout</h3><p>Repeated wrong guesses trigger a growing lockout that survives restarts.</p></div>
+      <div class="card"><div class="ico"><svg><use href="#i-key"/></svg></div><h3>Security questions</h3><p>A second recovery route that ignores capitals and extra spaces.</p></div>
     </div>
   </div>
 </section>
@@ -416,15 +439,15 @@
       <h2>One vault key, three ways to unlock it</h2>
       <p>All passwords and notes are encrypted with a single random vault key. That key is stored three times, each copy locked by a different route. This is why you can change or recover your master password without losing anything.</p>
     </div>
-    <div class="arch reveal">
+    <div class="arch">
       <div class="arch-col">
         <div class="node"><b>Master password</b><small>PBKDF2-SHA256 · 480,000 rounds</small></div>
         <div class="node"><b>Security answers</b><small>Normalised, then PBKDF2</small></div>
         <div class="node"><b>K-of-N emergency shares</b><small>Shamir's Secret Sharing over GF(256)</small></div>
       </div>
-      <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 100 300" preserveAspectRatio="none"><path d="M0 50C60 50 40 150 100 150"/><path class="main" d="M0 150H100"/><path d="M0 250C60 250 40 150 100 150"/></svg></div>
       <div class="node key"><b>Vault key</b><small>Random key, stored only in wrapped form</small></div>
-      <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 100 300" preserveAspectRatio="none"><path d="M0 150C60 150 40 75 100 75"/><path d="M0 150C60 150 40 225 100 225"/><path class="main stacked" d="M0 150H100"/></svg></div>
       <div class="arch-col">
         <div class="node"><b>Passwords</b><small>Fernet (AES-128-CBC + HMAC-SHA256)</small></div>
         <div class="node"><b>Notes</b><small>Encrypted the same way</small></div>
@@ -438,24 +461,24 @@
   </div>
 </section>
 
-<section id="screenshots" class="alt">
+<section id="screenshots">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Screenshots</span>
       <h2>A calm, focused interface</h2>
     </div>
     <div class="gallery">
-      <figure class="reveal"><div class="shot"><img src="assets/screenshots/login.png" alt="Unlock screen" loading="lazy" width="550" height="700"></div><figcaption>Unlock screen with Caps Lock warning</figcaption></figure>
-      <figure class="reveal"><div class="shot"><img src="assets/screenshots/generator.png" alt="Password generator" loading="lazy" width="513" height="790"></div><figcaption>Password and passphrase generator</figcaption></figure>
-      <figure class="reveal"><div class="shot"><img src="assets/screenshots/emergency-share.png" alt="Emergency access kit" loading="lazy" width="627" height="787"></div><figcaption>Emergency access kit for a trustee</figcaption></figure>
+      <figure><div class="shot"><img src="assets/screenshots/login.png" alt="Unlock screen" loading="lazy" width="550" height="700"></div><figcaption>Unlock screen with Caps Lock warning</figcaption></figure>
+      <figure><div class="shot"><img src="assets/screenshots/generator.png" alt="Password generator" loading="lazy" width="513" height="790"></div><figcaption>Password and passphrase generator</figcaption></figure>
+      <figure><div class="shot"><img src="assets/screenshots/emergency-share.png" alt="Emergency access kit" loading="lazy" width="627" height="787"></div><figcaption>Emergency access kit for a trustee</figcaption></figure>
     </div>
   </div>
 </section>
 
 <section id="download" class="download">
   <div class="wrap">
-    <div class="dl-card reveal">
-      <img class="app-icon" src="assets/icon.png" alt="" width="72" height="72">
+    <div class="dl-card">
+      <span class="brand-mark"><svg><use href="#i-lock"/></svg></span>
       <h2>Download PyPass Manager</h2>
       <p>Free for Windows 10 and 11 (64-bit). Installs in seconds, no admin rights needed.</p>
       <div class="cta-row">
@@ -477,7 +500,7 @@
   </div>
 </section>
 
-<section id="faq" class="alt">
+<section id="faq">
   <div class="wrap">
     <div class="section-head center">
       <span class="eyebrow">FAQ</span>
@@ -533,12 +556,6 @@
   const toTop = document.getElementById('to-top');
   addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > 700), { passive: true });
   toTop.addEventListener('click', () => scrollTo({ top: 0 }));
-
-  // Reveal sections as they scroll into view
-  const io = new IntersectionObserver(entries => entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 </body>
 </html>
